@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>版本与变更 · 供应商管理系统</title><script defer src="项目变更记录.js"></script><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1b2d47;background:#f1f5fb}a{color:#2055be;text-decoration:none}a:hover{text-decoration:underline}.top{height:48px;display:flex;align-items:center;gap:24px;padding:0 24px;background:#112746;color:#cedaf0}.top a{height:100%;display:flex;align-items:center;color:#e6edff}.top .active{border-bottom:3px solid #80a9ff;font-weight:600}.disabled{color:#aebed5;cursor:help}.brand{background:#fff;border-bottom:1px solid #dbe4f0;padding:14px 24px;font-weight:650}.wrap{max-width:1240px;margin:24px auto;padding:0 20px}.card{background:#fff;border:1px solid #dbe4f0;border-radius:10px;padding:20px;margin-bottom:16px;box-shadow:0 1px 2px #18314d12}h1{margin:0 0 5px;font-size:24px}h2{font-size:17px;margin:0 0 12px}p{color:#526784}.tablewrap{overflow:auto}table{border-collapse:collapse;min-width:850px;width:100%;font-size:13px}th,td{text-align:left;vertical-align:top;border:1px solid #e2eaf5;padding:10px}th{background:#eaf1fb;white-space:nowrap}.status{display:inline-block;color:#335a88;background:#eaf1fb;padding:2px 7px;border-radius:4px;white-space:nowrap}.muted{color:#526784}.links{white-space:nowrap}.links a+a{margin-left:10px}
+.revision-status{width:100%;min-width:145px;padding:6px;border:1px solid #c9d6e8;border-radius:5px;background:#fff;color:#1b2d47;font:inherit}.revision-detail + .revision-detail{margin-top:6px}.revision-group + .revision-group{margin-top:12px}.revision-group strong{display:block;margin-bottom:5px}
+</style></head><body><nav class="top" aria-label="项目交付导航"><a class="active" href="项目版本与变更.html">版本与变更</a><a href="第1批合并原型/商品池.html">原型页面</a><a href="流程说明.html">流程说明</a><span class="disabled" title="全部批次梳理完成后制作">关联系统展示（待完成）</span></nav><header class="brand">供应商管理系统</header><main class="wrap"><section class="card"><h1>版本与变更</h1><p>记录经确认的后续需求迭代；点击对应页面可查看原型。</p><div class="tablewrap"><table><thead><tr><th>序号</th><th>修订日期</th><th>对应页面及修订内容</th><th>页面数</th><th>当前状态</th><th>修订人</th></tr></thead><tbody id="changes"><tr><td colspan="6" class="muted">暂无修订记录</td></tr></tbody></table></div></section></main><script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const data=window.ProjectChangeRecord, body=document.querySelector('#changes');
+  const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if(!data||!Array.isArray(data.changes)){body.innerHTML='<tr><td colspan="6" class="muted">修订记录暂不可用</td></tr>';return;}
+  if(!data.changes.length)return;
+  const statuses=['待运营/业务评审','待开发评审','开发中','已上线'];
+  const storageKey='supplier-prototype-revision-status-v1';
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};if(saved['freight-20261208']==='待运营评审'){saved['freight-20261208']='待运营/业务评审';localStorage.setItem(storageKey,JSON.stringify(saved));}}catch(_){}
+  body.innerHTML=data.changes.map((item,i)=>{
+    const pages=Array.isArray(item.pages)?item.pages:[];
+    const groups=new Map();
+    pages.forEach(page=>{const label=page.surface||'其他';if(!groups.has(label))groups.set(label,[]);groups.get(label).push(page)});
+    const details=[...groups].map(([label,items])=>'<div class="revision-group"><strong>'+e(label)+'：</strong>'+items.map(page=>{
+      const name=page.href?'<a href="'+e(encodeURI(page.href))+'">'+e(page.name)+'</a>':e(page.name||'—');
+      return '<div class="revision-detail">'+name+'：'+e(page.summary||'—')+'</div>';
+    }).join('')+'</div>').join('')||'—';
+    const id=String(item.id||('legacy-'+i));
+    const status=statuses.includes(saved[id])?saved[id]:(statuses.includes(item.status)?item.status:'');
+    const options='<option value="" disabled'+(!status?' selected':'')+'>请选择状态</option>'+statuses.map(value=>'<option value="'+e(value)+'"'+(status===value?' selected':'')+'>'+e(value)+'</option>').join('');
+    return '<tr><td>'+(i+1)+'</td><td>'+e(item.date||'—')+'</td><td>'+details+'</td><td>'+pages.length+'</td><td><select class="revision-status" aria-label="第 '+(i+1)+' 条修订记录状态" data-record-id="'+e(id)+'">'+options+'</select></td><td>'+e(item.editor||'—')+'</td></tr>';
+  }).join('');
+  body.addEventListener('change',event=>{
+    const select=event.target.closest('.revision-status');
+    if(!select||!statuses.includes(select.value))return;
+    saved[select.dataset.recordId]=select.value;
+    try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(_){alert('当前浏览器无法保存状态，刷新后可能恢复原值。');}
+  });
+});
+</script></body></html>

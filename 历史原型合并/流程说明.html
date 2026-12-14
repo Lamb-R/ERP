@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流程说明 · 供应商管理系统</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1b2d47;background:#f1f5fb}a{color:#2055be;text-decoration:none}a:hover{text-decoration:underline}.top{height:48px;display:flex;align-items:center;gap:24px;padding:0 24px;background:#112746;color:#cedaf0}.top a{height:100%;display:flex;align-items:center;color:#e6edff}.top .active{border-bottom:3px solid #80a9ff;font-weight:600}.disabled{color:#aebed5;cursor:help}.brand{background:#fff;border-bottom:1px solid #dbe4f0;padding:14px 24px;font-weight:650}.wrap{max-width:1240px;margin:24px auto;padding:0 20px}.card{background:#fff;border:1px solid #dbe4f0;border-radius:10px;padding:20px;box-shadow:0 1px 2px #18314d12}h1{margin:0 0 5px;font-size:24px}p{color:#526784}.muted{color:#526784}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}@media(max-width:900px){.shell{grid-template-columns:1fr}.tree{position:static}}@media(max-width:720px){.flow-head{flex-wrap:wrap}}.tree{position:sticky;top:16px;background:#fff;border:1px solid #dbe4f0;border-radius:10px;padding:12px;box-shadow:0 1px 2px #18314d12}.tree-title{font-size:12px;letter-spacing:.06em;color:#526784;font-weight:600;margin:2px 6px 8px}.tree details{margin:0}.tree summary{list-style:none;display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font-weight:600;cursor:pointer}.tree summary::-webkit-details-marker{display:none}.tree summary:before{content:"";width:6px;height:6px;border-right:1.6px solid #7f9dc4;border-bottom:1.6px solid #7f9dc4;transform:rotate(-45deg);transition:transform .15s;flex:none}.tree details[open]>summary:before{transform:rotate(45deg)}.tree .group-label{padding:5px 8px 5px 22px;font-size:12px;color:#526784}.tree ul{list-style:none;margin:0;padding:0 0 6px 14px}.tree li{margin:1px 0}.tree .leaf{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:transparent;color:#1b2d47;font:inherit;font-size:13px;padding:7px 9px 7px 18px;border-radius:6px;cursor:pointer;position:relative}.tree .leaf:before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:1px solid #e2eaf5}.tree .leaf:hover{background:#f2f7ff}.tree .leaf.active{background:#eaf3ff;color:#2055be;font-weight:600}.tree .tag{margin-left:auto;font-size:11px;line-height:16px;border-radius:9px;padding:0 7px;flex:none}.tag.new{background:#eaf3ff;color:#2055be}.tag.legacy{background:#f1f3f7;color:#7a8aa0}
+.flow-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.flow-head>div{min-width:0}.flow-head h2{margin:0 0 4px;font-size:19px}.flow-head p{margin:0;font-size:13px}.flow-tags{display:flex;gap:6px;flex:none}.pill{font-size:12px;line-height:20px;border-radius:10px;padding:0 9px;background:#eaf1fb;color:#335a88}.pill.blue{background:#eaf3ff;color:#2055be}.flow-body{margin-top:14px}.flow-tip{margin:10px 0 0;font-size:12.5px}.flow-canvas{overflow:auto;max-height:70vh;border:1px solid #e2eaf5;border-radius:10px;background:#fbfdff;padding:12px}.flow-svg{display:block;width:960px;max-width:none;height:auto;margin:0 auto}.flow-svg text{font-size:13px;fill:#1b2d47;font-family:inherit}.flow-svg .flow-invert{fill:#fff;font-weight:600}.flow-svg .flow-end-text{fill:#1d5aa6;font-weight:600}.flow-svg .flow-decision{fill:#f6f9ff;stroke:#b9cbe4;stroke-width:1.4}.flow-svg .flow-step{fill:#fff;stroke:#cfdcec;stroke-width:1.4}.flow-svg .flow-error{fill:#fff7f4;stroke:#e9c3b8;stroke-width:1.4}.flow-svg .flow-error-text{fill:#9a4a36;font-weight:600}.flow-svg .flow-start{fill:#2d7fd3;stroke:#2d7fd3}.flow-svg .flow-end{fill:#eaf3ff;stroke:#9dc0ea;stroke-width:1.4}.flow-svg .flow-badge.y{fill:#2d7fd3}.flow-svg .flow-badge.n{fill:#96a9c0}.flow-svg .flow-badge-text{fill:#fff;font-size:11px;font-weight:600}.flow-svg path.flow-line{fill:none;stroke:#98aec9;stroke-width:1.5}.flow-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:12px;color:#526784}.flow-legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:12px;height:12px;border-radius:4px;display:inline-block;border:1px solid #c3d4ea;background:#fff}.dot.start{background:#2d7fd3;border-color:#2d7fd3;border-radius:6px}.dot.decision{background:#f4f8ff}.dot.error{background:#fff7f4;border-color:#e9c3b8}.dot.y{background:#2d7fd3;border-color:#2d7fd3;border-radius:9px;width:16px;height:16px}.dot.n{background:#96a9c0;border-color:#96a9c0;border-radius:9px;width:16px;height:16px}
+</style></head><body><nav class="top" aria-label="项目交付导航"><a href="项目版本与变更.html">版本与变更</a><a href="第1批合并原型/商品池.html">原型页面</a><a class="active" href="流程说明.html">流程说明</a><span class="disabled" title="全部批次梳理完成后制作">关联系统展示（待完成）</span></nav><header class="brand">供应商管理系统</header><main class="wrap"><h1>流程说明</h1><p>按历史原型的流程目录树汇总系统所有业务流程；新增流程按同一目录结构持续补充。</p><div class="shell"><aside class="tree" aria-label="流程目录"><div class="tree-title">流程目录</div><div id="tree"></div></aside><section class="card" id="flow-panel" aria-live="polite"></section></div></main><script>
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function flowSvg(){
+  const t=(x,y,lines,cls)=>lines.map((line,i)=>'<text'+(cls?' class="'+cls+'"':'')+' x="'+x+'" y="'+(y+i*17)+'" text-anchor="middle">'+esc(line)+'</text>').join('');
+  const box=(x,y,w,h,lines,cls,rx,textCls)=>'<rect class="'+(cls||'flow-step')+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx==null?4:rx)+'"/>'+t(x+w/2,y+h/2-(lines.length-1)*8.5+4,lines,textCls);
+  const diamond=(cx,cy,hw,hh,lines)=>'<polygon class="flow-decision" points="'+[[cx,cy-hh],[cx+hw,cy],[cx,cy+hh],[cx-hw,cy]].map(p=>p.join(',')).join(' ')+'"/>'+t(cx,cy-(lines.length-1)*8.5+4,lines);
+  const line=(d,arrow)=>'<path class="flow-line" d="'+d+'"'+(arrow===false?'':' marker-end="url(#flowArrow)"')+'/>';
+  const badge=(x,y,text,kind)=>'<rect class="flow-badge '+(kind==='y'?'y':'n')+'" x="'+x+'" y="'+(y-18)+'" width="22" height="18" rx="9"/><text class="flow-badge-text" x="'+(x+11)+'" y="'+(y-5)+'" text-anchor="middle">'+text+'</text>';
+  return '<svg class="flow-svg" viewBox="0 0 960 1620" role="img" aria-label="批量导入编辑流程">'+
+    '<defs><marker id="flowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7f9dc4"/></marker></defs>'+
+    box(325,28,150,44,['开始'],'flow-start',22,'flow-invert')+
+    line('M400,72 V100')+
+    diamond(400,170,160,70,['sku编码和供应商','sku编码都不为空？'])+
+    line('M560,170 H770 V440')+badge(575,162,'N','n')+
+    line('M400,240 V280')+badge(416,262,'Y','y')+
+    diamond(400,350,160,70,['其余必填项都已经填写？'])+
+    line('M560,350 H770',false)+badge(575,342,'N','n')+
+    line('M400,420 V450')+badge(416,438,'Y','y')+
+    box(670,440,240,72,['类型1','必填项未填写'],'flow-error',4,'flow-error-text')+
+    diamond(400,520,160,70,['sku编码已填写？'])+
+    line('M400,590 V615')+badge(416,604,'Y','y')+
+    line('M560,520 H715 V615')+badge(575,512,'N','n')+
+    box(295,615,210,50,['以sku编码为准'])+box(590,615,250,50,['以sku外部编码为准'])+
+    line('M400,665 V700',false)+line('M715,665 V700 H400',false)+line('M400,700 V730')+
+    diamond(400,800,160,70,['供应商名称匹配？'])+
+    line('M400,870 V910')+badge(416,890,'Y','y')+
+    line('M560,800 H670')+badge(575,792,'N','n')+
+    box(670,772,240,56,['类型2','供应商不存在'],'flow-error',4,'flow-error-text')+
+    diamond(400,980,160,70,['供应商已有对账单？'])+
+    line('M400,1050 V1090')+badge(416,1072,'Y','y')+
+    line('M560,980 H645')+badge(575,972,'N','n')+
+    box(645,952,250,56,['新增一张待平台确认','的对账单'])+
+    line('M770,1008 V1240 H400 V1270')+
+    diamond(400,1160,160,70,['账单状态为待平台确认','或异常待处理？'])+
+    line('M400,1230 V1240',false)+badge(412,1248,'Y','y')+
+    line('M240,1160 H200')+badge(206,1152,'N','n')+
+    box(20,1120,180,80,['类型3','此供应商无可修改','的账单'],'flow-error',4,'flow-error-text')+
+    diamond(400,1340,160,70,['所有字段填写格式正确？'])+
+    line('M400,1410 V1440')+badge(416,1426,'Y','y')+
+    line('M560,1340 H670')+badge(575,1332,'N','n')+
+    box(670,1312,240,56,['类型4','数据不正确'],'flow-error',4,'flow-error-text')+
+    box(285,1440,230,54,['新增/更新对账单内商品结算数量'])+
+    line('M400,1494 V1540')+
+    box(325,1540,150,44,['导入成功'],'flow-end',22,'flow-end-text')+
+    '</svg>';
+}
+const flows=[
+  {id:'add-supplier',title:'添加供应商',legacy:'../项目资料/Axure原型原稿/添加供应商.html'},
+  {id:'supplier-delivery',title:'供应商发货',legacy:'../项目资料/Axure原型原稿/供应商发货.html'},
+  {id:'supplier-settlement',title:'供应商结算',legacy:'../项目资料/Axure原型原稿/供应商结算.html'},
+  {id:'order-sync',title:'订单同步',legacy:'../项目资料/Axure原型原稿/订单同步.html'},
+  {id:'auto-audit',title:'自动审单',legacy:'../项目资料/Axure原型原稿/自动审单.html'},
+  {id:'delivery-machine',title:'发货单状态机',legacy:'../项目资料/Axure原型原稿/发货单状态机.html'},
+  {id:'product-machine',title:'商品状态机',legacy:'../项目资料/Axure原型原稿/商品状态机.html'},
+  {id:'aftersale-machine',title:'售后单状态机',legacy:'../项目资料/Axure原型原稿/售后单状态机.html'},
+  {id:'bill-machine',title:'对账单状态机',legacy:'../项目资料/Axure原型原稿/对账单状态机.html'},
+  {id:'import',title:'批量导入编辑流程',tag:'新增',page:'对账单管理（平台）',desc:'对账单管理中批量导入编辑对账单时，对每条数据的校验与对账单处理流程。',html:flowSvg()}
+];
+const tree=[{folder:'系统说明',groups:[{name:'流程',items:flows}]}];
+const treeHost=document.querySelector('#tree'),panel=document.querySelector('#flow-panel');
+treeHost.innerHTML=tree.map(node=>'<details open><summary>'+esc(node.folder)+'</summary>'+node.groups.map(group=>'<div class="group-label">'+esc(group.name)+'</div><ul>'+group.items.map(item=>'<li><button type="button" class="leaf'+(item.id==='import'?' active':'')+'" data-flow="'+esc(item.id)+'">'+esc(item.title)+(item.legacy?'<span class="tag legacy">历史原型</span>':'<span class="tag new">'+esc(item.tag||'新增')+'</span>')+'</button></li>').join('')+'</ul>').join('')+'</details>').join('');
+function renderFlow(id){
+  const flow=flows.find(item=>item.id===id&&!item.legacy);if(!flow)return;
+  treeHost.querySelectorAll('.leaf').forEach(leaf=>leaf.classList.toggle('active',leaf.dataset.flow===id));
+  panel.innerHTML='<div class="flow-head"><div><h2>'+esc(flow.title)+'</h2><p>'+esc(flow.desc||'')+'</p></div><div class="flow-tags"><span class="pill blue">'+esc(flow.page||'')+'</span><span class="pill">流程图</span></div></div><div class="flow-body"><div class="flow-canvas">'+flow.html+'</div><div class="flow-legend"><span><i class="dot start"></i>开始 / 结束</span><span><i class="dot decision"></i>判断</span><span><i class="dot"></i>处理</span><span><i class="dot error"></i>异常结果</span><span><i class="dot y"></i>符合（Y）</span><span><i class="dot n"></i>不符合（N）</span></div><p class="flow-tip muted">说明：每条数据按顺序判断，命中异常即输出对应导入结果，不影响其他行导入。</p></div>';
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+treeHost.addEventListener('click',event=>{
+  const leaf=event.target.closest('[data-flow]');if(!leaf)return;
+  const flow=flows.find(item=>item.id===leaf.dataset.flow);if(!flow)return;
+  if(flow.legacy){window.open(flow.legacy,'_blank');return;}
+  renderFlow(flow.id);
+});
+const initial=location.hash.slice(1);
+renderFlow(flows.some(item=>item.id===initial&&!item.legacy)?initial:'import');
+</script></body></html>

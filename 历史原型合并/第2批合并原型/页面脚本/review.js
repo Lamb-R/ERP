@@ -1,0 +1,23 @@
+'use strict';
+(()=>{const {h,$,field,select,panel,btn,link,table,modal,actions,toast}=B;let order=OrderDemo.find(B.params.get('id'))||OrderDemo.get().orders.find(o=>o.review!=='已审核');if(!order){B.mount('审核／处理订单','从列表选择订单。',panel('暂无待处理订单',link('返回','pending')),()=>{});return}order=structuredClone(order);let changed=false;
+ function draw(){let cols=OrderColumns.orderItem;$('#review-item').innerHTML=table([...cols.map(h),'商品种类','匹配状态','异常原因','操作'],[[...cols.map(c=>h(OrderDemo.value(c,order))),h(order.category),h(order.matched?'已匹配':'无对应 SKU'),h(order.exception||'无'),order.matched?'—':btn('编辑 SKU','match','text')]]);}
+ function match(){
+  let selected=null,keyword=order.sku||'';
+  const seed=()=>{try{return JSON.parse(localStorage.getItem('供应商合并原型-第1批-v1/data'))||B.seed()}catch(_){return B.seed()}};
+  function available(){const db=seed(),items=[];(db.products||[]).filter(p=>p.status==='上架').forEach(p=>(p.skus||[]).forEach(id=>{const sku=(db.skus||[]).find(s=>s.id===id&&s.status==='启用');if(sku&&(!keyword||sku.id===keyword))items.push({product:p,sku,id:p.id+'/'+sku.id})}));return items.sort((a,b)=>String(b.sku.updated||'').localeCompare(String(a.sku.updated||'')))}
+  const body='<form data-match-filter><div class="form-grid">'+field('SKU编码',B.input('sku',keyword))+'</div><div class="toolbar"><button type="submit" class="btn primary">搜索</button></div></form><div data-match-list></div><details class="batch-scenario"><summary>操作场景模拟</summary><label>暂存结果 <select name="scenario"><option value="success">成功</option><option value="failure">失败</option></select></label></details>';
+  const dlg=modal('选择 SKU',body,{wide:true,confirm:'确定',onConfirm:el=>{
+   if(!selected){toast('请选择sku');return false}
+   if($('[name=scenario]',el).value==='failure'){toast('模拟操作失败，请重试');return false}
+   order.listing=selected.id;order.sku=selected.sku.id;order.external=selected.sku.external||'';order.supplier=selected.sku.supplier;order.cost=OrderDemo.costAt(selected.sku,order.paid);order.matched=true;
+   if(order.exception==='有商品无法匹配 SKU'||order.exception==='有商品无法匹配sku')order.exception='';changed=true;draw();toast('操作成功！');
+  }});
+  function render(){const list=available();$('[data-match-list]',dlg).innerHTML=table(['商品名称','上架SKU ID','SKU编码','供应商SKU编码','SKU名称','SKU主图','商品规格','供应商结算价','供应商','操作'],list.map(x=>{
+   const image=x.sku.images?.[0],spec=Object.entries(x.sku.dims||{}).map(([k,v])=>k+'：'+v).join('；')||'—';
+   return [h(x.product.name),h(x.id),h(x.sku.id),h(x.sku.external||'—'),h(x.sku.name),image?'<button type="button" class="btn text" data-action="preview-sku" data-id="'+B.a(x.id)+'">'+B.thumb(image)+'</button>':'—',h(spec),h(x.sku.price??'—'),h(x.sku.supplier),btn(selected?.id===x.id?'已选择':'选择','pick','text',{id:x.id})];
+  }));}
+  $('[data-match-filter]',dlg).onsubmit=e=>{e.preventDefault();keyword=$('[name=sku]',dlg).value.trim();selected=null;render()};
+  actions(dlg,{pick:t=>{selected=available().find(x=>x.id===t.dataset.id)||null;render()},'preview-sku':t=>{const found=available().find(x=>x.id===t.dataset.id),src=found?.sku.images?.[0];if(src)modal('SKU主图','<img class="image-view" src="'+B.a(src)+'" alt="SKU主图">',{dismiss:'关闭'})}});render();
+ }
+ function submit(){let opinion=$('[name=op]').value;if(opinion==='normal'&&!order.matched){toast('存在未匹配 SKU，请先处理');return}const finish=()=>{OrderDemo.change(order.id,(o,d)=>{Object.assign(o,order);o.review=opinion==='hold'?'待人工处理':'已审核';o.hold=opinion==='hold';if(opinion==='normal'){o.state='待发货';OrderDemo.makeShipment(d,o)}o.auditRemark=$('[name=remark]')?.value||'';if(changed&&o.category!=='虚拟商品')o.stockDemo='已模拟扣减总库存及商城库存';});B.go('pending')};if(opinion==='normal'&&order.exception)modal('异常订单确认','<p>订单编号 '+h(order.id)+' 有异常项未处理，是否确认此订单可正常发货？</p><details class="batch-scenario"><summary>操作场景模拟</summary><label>提交结果 <select name="scenario"><option value="success">成功</option><option value="failure">失败</option></select></label></details>',{confirm:'确定',onConfirm:d=>{if($('[name=scenario]',d).value==='failure'){toast('模拟操作失败，请重试');return false}finish()}});else finish()}
+ B.mount(order.review==='待系统审单'?'人工审核订单':'人工处理订单','核对订单及商品，处理 SKU 匹配异常。',panel('订单信息',table(OrderColumns.order.map(h),[OrderColumns.order.map(c=>h(OrderDemo.value(c,order)))])+ '<p>收货人：'+h(order.recipient)+'　'+h(order.phone)+'　'+h(order.address)+'</p>')+panel('商品明细','<div id="review-item"></div>')+panel('审核意见',field('审核意见',select('op',[['normal','正常发货'],['hold','暂不发货']],'normal'))+field('审核备注','<textarea name="remark" maxlength="1000"></textarea>')+'<div class="toolbar">'+link('返回','pending')+btn('确定','submit','primary')+'</div>'),root=>{draw();actions(root,{match,submit})});})();

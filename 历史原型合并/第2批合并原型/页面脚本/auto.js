@@ -1,0 +1,12 @@
+'use strict';
+(()=>{const {h,$,btn,link,table,panel,modal,ask,actions,toast}=B;const types=['订单商品低利润预警','下单数量预警','订单价格预警','订单积分预警','下单信息预警','商品数量预警','商品名称预警'];
+ function draw(){const d=OrderDemo.get();$('#rules').innerHTML=table(['规则类型','规则详情','备注','状态','操作'],d.rules.map(r=>[h(r.type),h(Object.entries(r.detail||{}).map(([k,v])=>k+'：'+v).join('；')),h(r.remark),h(r.enabled?'可用':'停用'),link('查看','rule',{id:r.id,mode:'view'},'text')+link('编辑','rule',{id:r.id,mode:'edit'},'text')+btn(r.enabled?'停用':'启用','toggle','text',{id:r.id})+btn('删除','remove','text danger',{id:r.id})]));}
+ B.mount('自动审单管理','维护审单规则与正常订单的人工审核设置。',panel('审单规则','<div class="toolbar">'+btn('新增','new','primary')+btn('审单设置','settings')+'</div><div id="rules"></div>'),root=>{draw();actions(root,{new:()=>{if(types.every(x=>OrderDemo.get().rules.some(r=>r.type===x))){toast('每种类型的规则只能添加一条');return}B.go('rule')},settings:()=>{
+  const d=OrderDemo.get(),scenario='<details class="batch-scenario"><summary>操作场景模拟</summary><label>保存结果 <select name="scenario"><option value="success">成功</option><option value="failure">失败</option></select></label></details>';
+  modal('审单设置',B.field('正常订单是否需要人工审核','<label><input type="checkbox" name="normal" '+(d.normalReview?'checked':'')+'> 是</label>')+'<p class="muted">开启后正常订单进入待人工处理且无异常原因；是否影响存量订单待确认。 来源需求：其他优化项</p>'+scenario,{confirm:'确定',onConfirm:el=>{if($('[name=scenario]',el).value==='failure'){toast('模拟保存失败，请重试');return false}d.normalReview=$('[name=normal]',el).checked;OrderDemo.save(d);toast('操作成功')}})
+ },toggle:t=>{
+  const id=t.dataset.id,d=OrderDemo.get(),r=d.rules.find(x=>x.id===id),verb=r.enabled?'停用':'启用';
+  modal('操作提醒','<p>是否确认'+verb+'？</p><details class="batch-scenario"><summary>操作场景模拟</summary><label>提交结果 <select name="scenario"><option value="success">成功</option><option value="failure">失败</option></select></label></details>',{confirm:'确定',onConfirm:el=>{if($('[name=scenario]',el).value==='failure'){toast('模拟操作失败，请重试');return false}r.enabled=!r.enabled;OrderDemo.save(d);draw();toast('操作成功')}})
+ },remove:t=>{
+  const id=t.dataset.id;modal('操作提醒','<p>是否确认删除？</p><details class="batch-scenario"><summary>操作场景模拟</summary><label>提交结果 <select name="scenario"><option value="success">成功</option><option value="failure">失败</option></select></label></details>',{confirm:'确定',onConfirm:el=>{if($('[name=scenario]',el).value==='failure'){toast('模拟操作失败，请重试');return false}let d=OrderDemo.get();d.rules=d.rules.filter(x=>x.id!==id);OrderDemo.save(d);draw();toast('操作成功')}})
+ }})});})();
